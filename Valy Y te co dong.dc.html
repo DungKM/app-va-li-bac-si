@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@40,400,0,0&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; min-height: 100%; }
+  body { font-family: 'Be Vietnam Pro', system-ui, sans-serif; -webkit-font-smoothing: antialiased; background:#dfe7e5; }
+  .vy-stage { width: 100%; min-height: 100vh; min-height: 100dvh; display: flex; align-items: center; justify-content: center; padding: 24px; }
+  .vy-phone { width: 414px; max-width: 100%; height: 868px; max-height: calc(100dvh - 48px); background:#0B1F1B; border-radius:54px; padding:13px; box-shadow:0 30px 70px rgba(11,31,27,.4); position:relative; font-family:'Be Vietnam Pro',sans-serif; color:#0F2622; }
+  .vy-phone-screen { width: 100%; height: 100%; border-radius:42px; overflow:hidden; background:#F4F7F6; position:relative; display:flex; flex-direction:column; }
+  .msym { font-family: 'Material Symbols Rounded'; font-weight: normal; font-style: normal; line-height: 1; letter-spacing: normal; text-transform: none; display: inline-block; white-space: nowrap; word-wrap: normal; direction: ltr; font-feature-settings: 'liga'; -webkit-font-feature-settings: 'liga'; -webkit-font-smoothing: antialiased; }
+  @keyframes vy-spin { to { transform: rotate(360deg); } }
+  @keyframes vy-pulse { 0%,100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.06); opacity: .85; } }
+  @keyframes vy-ripple { 0% { transform: scale(.6); opacity: .55; } 100% { transform: scale(2.2); opacity: 0; } }
+  @keyframes vy-breathe { 0%,100% { transform: scale(.92); } 50% { transform: scale(1.1); } }
+  @keyframes vy-blink { 0%,100% { opacity: 1; } 50% { opacity: .25; } }
+  @keyframes vy-wave { 0%,100% { transform: scaleY(.4); } 50% { transform: scaleY(1); } }
+  @keyframes vy-sheet { from { transform: translateY(100%); } to { transform: translateY(0); } }
+  .vyscroll::-webkit-scrollbar { width: 0; height: 0; }
+  @media (max-width: 767px) {
+    body { background:#0B1F1B; }
+    .vy-stage { padding: 0; }
+    .vy-phone { width: 100vw; width: 100dvw; max-width: none; height: 100vh; height: 100dvh; max-height: none; border-radius: 0; padding: 0; box-shadow: none; background:#F4F7F6; }
+    .vy-phone-screen { border-radius: 0; }
+  }
+</style>
+</helmet>
+
+<div class="vy-stage">
+<div class="vy-phone">
+<div class="vy-phone-screen">
+
+  <!-- ============ LOGIN ============ -->
+  <sc-if value="{{ showLogin }}" hint-placeholder-val="{{ true }}">
+    <div style="position:absolute;inset:0;z-index:60;display:flex;flex-direction:column;background:linear-gradient(165deg,#0A6E5C 0%,#075A4B 60%,#054236 100%);color:#fff;">
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:14px 26px 0;font-size:13px;font-weight:700;">
+        <span>{{ clock }}</span>
+        <span style="display:flex;align-items:center;gap:6px;"><span class="msym" style="font-size:17px;">signal_cellular_alt</span><span class="msym" style="font-size:17px;">wifi</span><span class="msym" style="font-size:18px;">battery_full</span></span>
+      </div>
+      <div style="padding:46px 30px 0;position:relative;flex:1;">
+        <div style="position:absolute;width:300px;height:300px;border-radius:50%;background:rgba(255,255,255,.06);right:-130px;top:-40px;"></div>
+        <div style="display:flex;align-items:center;gap:12px;position:relative;">
+          <div style="width:54px;height:54px;border-radius:15px;background:#fff;display:flex;align-items:center;justify-content:center;"><span class="msym" style="font-size:34px;color:#0A6E5C;">health_and_safety</span></div>
+          <div><div style="font-size:20px;font-weight:800;">TACMed</div><div style="font-size:13px;opacity:.85;">Valy Y tế cơ động</div></div>
+        </div>
+        <div style="font-size:32px;font-weight:800;line-height:1.2;margin-top:40px;position:relative;">Khám lưu động,<br>chăm sóc tận nơi.</div>
+        <div style="font-size:15px;opacity:.9;margin-top:14px;line-height:1.6;position:relative;">Đo chỉ số, xét nghiệm nhanh và đồng bộ hồ sơ trực tiếp với App 365 Medihome.</div>
+      </div>
+      <div style="background:#fff;color:#0F2622;border-radius:34px 34px 0 0;padding:26px 24px 30px;">
+        <div style="font-size:24px;font-weight:800;">Đăng nhập</div>
+        <div style="font-size:14px;color:#5B6B68;margin-top:3px;">Dành cho Nhân viên y tế</div>
+        <div style="display:flex;gap:6px;margin-top:18px;background:#F1F5F4;padding:5px;border-radius:13px;">
+          <button onClick="{{ setLoginAccount }}" style="{{ tabAccountStyle }}">Tài khoản</button>
+          <button onClick="{{ setLoginPhone }}" style="{{ tabPhoneStyle }}">Số điện thoại</button>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;border:1.5px solid #DBE5E2;border-radius:13px;padding:0 14px;height:54px;margin-top:14px;">
+          <span class="msym" style="font-size:21px;color:#0A6E5C;">{{ loginField1Icon }}</span>
+          <input value="bs.thuha" readonly style="border:none;outline:none;font-size:16px;flex:1;font-family:inherit;color:#0F2622;background:transparent;">
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;border:1.5px solid #DBE5E2;border-radius:13px;padding:0 14px;height:54px;margin-top:12px;">
+          <span class="msym" style="font-size:21px;color:#0A6E5C;">lock</span>
+          <input value="••••••••" readonly type="password" style="border:none;outline:none;font-size:16px;flex:1;font-family:inherit;background:transparent;">
+          <span class="msym" style="font-size:21px;color:#9AAAA6;">visibility</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px;font-size:13px;">
+          <span style="display:flex;align-items:center;gap:7px;color:#3C4F4B;"><span style="width:19px;height:19px;border-radius:6px;background:#0A6E5C;display:inline-flex;align-items:center;justify-content:center;"><span class="msym" style="font-size:14px;color:#fff;">check</span></span>Ghi nhớ</span>
+          <span style="color:#0A6E5C;font-weight:600;">Quên mật khẩu?</span>
+        </div>
+        <button onClick="{{ doLogin }}" style="width:100%;height:58px;margin-top:18px;border:none;border-radius:14px;background:#0A6E5C;color:#fff;font-size:18px;font-weight:700;font-family:inherit;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;box-shadow:0 8px 18px rgba(10,110,92,.28);">Đăng nhập<span class="msym" style="font-size:21px;">arrow_forward</span></button>
+        <div style="text-align:center;margin-top:12px;font-size:12px;color:#9AAAA6;">OTP chỉ dùng khi đặt lại mật khẩu · v2.4.1</div>
+      </div>
+    </div>
+  </sc-if>
+
+  <!-- ============ VIDEO (fullscreen) ============ -->
+  <sc-if value="{{ showVideo }}" hint-placeholder-val="{{ false }}">
+    <div style="position:absolute;inset:0;z-index:55;background:linear-gradient(165deg,#0F2622,#163d35);color:#fff;display:flex;flex-direction:column;">
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:14px 22px 0;font-size:13px;font-weight:700;"><span>{{ clock }}</span><span style="display:flex;align-items:center;gap:6px;"><span class="msym" style="font-size:17px;">signal_cellular_alt</span><span class="msym" style="font-size:17px;">wifi</span><span class="msym" style="font-size:18px;">battery_full</span></span></div>
+      <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;">
+        <div style="width:110px;height:110px;border-radius:50%;background:#0E8C7F;display:flex;align-items:center;justify-content:center;font-size:40px;font-weight:800;">BH</div>
+        <div style="font-size:19px;font-weight:800;margin-top:14px;">BS.CKII Nguyễn Bá Hùng</div>
+        <div style="font-size:13px;opacity:.7;margin-top:3px;">Chuyên khoa Tim mạch · BV 365</div>
+        <div style="display:inline-flex;align-items:center;gap:8px;margin-top:12px;background:rgba(255,255,255,.12);padding:7px 15px;border-radius:999px;font-size:13px;"><span style="width:8px;height:8px;border-radius:50%;background:#16A34A;display:inline-block;animation:vy-blink 1.4s ease-in-out infinite;"></span>Đang kết nối · 02:14</div>
+        <div style="position:absolute;right:18px;top:10px;width:96px;height:128px;border-radius:16px;background:linear-gradient(160deg,#1c4b41,#0d2a24);border:2px solid rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;"><div style="text-align:center;"><div style="width:40px;height:40px;border-radius:50%;background:#0A6E5C;display:flex;align-items:center;justify-content:center;font-weight:700;margin:0 auto;font-size:13px;">TH</div><div style="font-size:11px;margin-top:5px;opacity:.8;">Bạn</div></div></div>
+      </div>
+      <div style="margin:0 16px 14px;background:rgba(255,255,255,.1);border-radius:18px;padding:14px;display:flex;justify-content:space-around;">
+        <div style="text-align:center;"><div style="font-size:11px;opacity:.7;">Huyết áp</div><div style="font-size:17px;font-weight:800;color:#FCA5A5;">158/95</div></div>
+        <div style="text-align:center;"><div style="font-size:11px;opacity:.7;">SpO₂</div><div style="font-size:17px;font-weight:800;">97%</div></div>
+        <div style="text-align:center;"><div style="font-size:11px;opacity:.7;">Nhịp tim</div><div style="font-size:17px;font-weight:800;">78</div></div>
+      </div>
+      <div style="display:flex;justify-content:center;gap:14px;padding-bottom:30px;">
+        <button style="width:58px;height:58px;border-radius:50%;border:none;background:rgba(255,255,255,.16);color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;"><span class="msym" style="font-size:27px;">mic</span></button>
+        <button style="width:58px;height:58px;border-radius:50%;border:none;background:rgba(255,255,255,.16);color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;"><span class="msym" style="font-size:27px;">videocam</span></button>
+        <button onClick="{{ goHomeFromVideo }}" style="width:58px;height:58px;border-radius:50%;border:none;background:#DC2626;color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;"><span class="msym" style="font-size:27px;">call_end</span></button>
+      </div>
+    </div>
+  </sc-if>
+
+  <!-- ============ APP CHROME ============ -->
+  <sc-if value="{{ appChrome }}" hint-placeholder-val="{{ false }}">
+    <!-- HEADER -->
+    <div style="background:#0A6E5C;color:#fff;padding:14px 18px 14px;flex-shrink:0;">
+      <div style="display:flex;align-items:center;justify-content:space-between;font-size:13px;font-weight:700;margin-bottom:10px;">
+        <span>{{ clock }}</span>
+        <span style="display:flex;align-items:center;gap:6px;"><span class="msym" style="font-size:17px;">signal_cellular_alt</span><span class="msym" style="font-size:17px;">wifi</span><span class="msym" style="font-size:18px;">battery_full</span></span>
+      </div>
+      <div style="display:flex;align-items:center;gap:12px;">
+        <sc-if value="{{ showBack }}" hint-placeholder-val="{{ false }}">
+          <button onClick="{{ goBack }}" style="width:40px;height:40px;border-radius:11px;border:none;background:rgba(255,255,255,.16);color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;"><span class="msym" style="font-size:24px;">arrow_back</span></button>
+        </sc-if>
+        <div style="font-size:20px;font-weight:800;flex:1;">{{ screenTitle }}</div>
+        <div style="display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.14);border-radius:999px;padding:6px 11px;"><span style="width:8px;height:8px;border-radius:50%;background:#5DE6B8;display:inline-block;"></span><span style="font-size:12px;font-weight:700;">365</span></div>
+        <button style="width:40px;height:40px;border-radius:11px;border:none;background:rgba(255,255,255,.16);color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;"><span class="msym" style="font-size:22px;">notifications</span></button>
+      </div>
+      <sc-if value="{{ hasPinned }}" hint-placeholder-val="{{ false }}">
+        <div onClick="{{ goPinned }}" style="display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.14);border-radius:11px;padding:8px 12px;margin-top:10px;cursor:pointer;">
+          <span class="msym" style="font-size:18px;color:#FCA5A5;">push_pin</span>
+          <span style="font-size:12px;opacity:.85;">HSSK đã ghim:</span>
+          <span style="font-size:13px;font-weight:700;">{{ pinnedName }}</span>
+        </div>
+      </sc-if>
+    </div>
+
+    <!-- CONTENT -->
+    <div class="vyscroll" style="flex:1;overflow-y:auto;padding:16px;">
+
+      <!-- HOME -->
+      <sc-if value="{{ showHome }}" hint-placeholder-val="{{ true }}">
+        <div>
+          <div style="font-size:21px;font-weight:800;">Chào buổi sáng 👋</div>
+          <div style="font-size:13.5px;color:#5B6B68;margin-top:2px;">BS. Thu Hà · Hôm nay có <b style="color:#0A6E5C;">5 lịch khám</b></div>
+
+          <div style="background:linear-gradient(125deg,#0A6E5C,#0E8C7F);border-radius:20px;padding:18px;color:#fff;margin-top:14px;box-shadow:0 10px 24px rgba(10,110,92,.22);">
+            <div style="display:flex;align-items:center;gap:12px;">
+              <div style="background:rgba(255,255,255,.18);border-radius:14px;padding:10px 14px;text-align:center;flex-shrink:0;"><div style="font-size:10px;font-weight:700;opacity:.9;">CA TIẾP</div><div style="font-size:24px;font-weight:800;line-height:1;margin-top:2px;">08:30</div></div>
+              <div style="flex:1;min-width:0;"><div style="font-size:18px;font-weight:800;">{{ nextName }}</div><div style="font-size:12.5px;opacity:.9;margin-top:2px;">{{ nextMeta }}</div></div>
+            </div>
+            <button onClick="{{ startVisit }}" style="width:100%;height:50px;margin-top:14px;background:#fff;color:#0A6E5C;border:none;border-radius:13px;font-size:16px;font-weight:700;font-family:inherit;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;">Bắt đầu ca khám<span class="msym" style="font-size:21px;">arrow_forward</span></button>
+          </div>
+
+          <div style="font-size:13px;color:#7C8B88;font-weight:700;margin:18px 0 10px;">CHỨC NĂNG</div>
+          <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:12px;">
+            <sc-for list="{{ dashboardCards }}" as="c" hint-placeholder-count="9">
+              <button onClick="{{ c.onClick }}" style="text-align:left;background:#fff;border:1px solid #E7EEEC;border-radius:18px;padding:15px;cursor:pointer;font-family:inherit;display:flex;flex-direction:column;gap:10px;min-height:104px;">
+                <div style="width:46px;height:46px;border-radius:13px;display:flex;align-items:center;justify-content:center;background:{{ c.tint }};"><span class="msym" style="font-size:26px;color:{{ c.fg }};">{{ c.icon }}</span></div>
+                <div><div style="font-size:14.5px;font-weight:700;line-height:1.2;">{{ c.title }}</div><div style="font-size:11px;color:#9AAAA6;margin-top:3px;">{{ c.sub }}</div></div>
+              </button>
+            </sc-for>
+          </div>
+        </div>
+      </sc-if>
+
+      <!-- SCHEDULE -->
+      <sc-if value="{{ showSchedule }}" hint-placeholder-val="{{ false }}">
+        <div>
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
+            <div style="font-size:15px;font-weight:800;">Hôm nay · <span style="color:#0A6E5C;">5 ca</span></div>
+            <button style="display:flex;align-items:center;gap:6px;height:40px;padding:0 14px;border-radius:11px;border:none;background:#0A6E5C;color:#fff;font-family:inherit;font-size:13.5px;font-weight:700;cursor:pointer;"><span class="msym" style="font-size:18px;">add</span>Đặt lịch</button>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:10px;">
+            <sc-for list="{{ scheduleItems }}" as="a" hint-placeholder-count="5">
+              <button onClick="{{ a.onClick }}" style="display:flex;align-items:center;gap:12px;background:#fff;border:1px solid #E7EEEC;border-radius:16px;padding:13px;cursor:pointer;font-family:inherit;text-align:left;">
+                <div style="{{ a.barStyle }}"></div>
+                <div style="text-align:center;min-width:46px;"><div style="font-size:17px;font-weight:800;color:#0A6E5C;">{{ a.time }}</div></div>
+                <div style="width:44px;height:44px;border-radius:12px;background:{{ a.color }};color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;flex-shrink:0;">{{ a.initials }}</div>
+                <div style="flex:1;min-width:0;">
+                  <div style="font-size:15px;font-weight:700;">{{ a.name }}</div>
+                  <div style="font-size:12px;color:#7C8B88;margin-top:1px;">{{ a.type }}</div>
+                  <div style="font-size:11.5px;color:#9AAAA6;margin-top:3px;display:flex;align-items:center;gap:4px;"><span class="msym" style="font-size:14px;">location_on</span>{{ a.loc }}</div>
+                </div>
+                <span style="{{ a.statusStyle }}">{{ a.statusLabel }}</span>
+              </button>
+            </sc-for>
+          </div>
+          <div style="background:#fff;border:1px solid #E7EEEC;border-radius:16px;padding:16px;margin-top:14px;">
+            <div style="font-size:14px;font-weight:800;margin-bottom:10px;">Lịch công tác tuần</div>
+            <div style="display:flex;flex-direction:column;gap:8px;">
+              <div style="display:flex;justify-content:space-between;font-size:13px;padding:9px 11px;background:#E6F2F0;border-radius:10px;"><span style="font-weight:700;color:#0A6E5C;">T7 · 14/06</span><span style="font-weight:600;">5 ca · Cầu Giấy</span></div>
+              <div style="display:flex;justify-content:space-between;font-size:13px;padding:9px 11px;background:#F6F9F8;border-radius:10px;"><span style="font-weight:600;">CN · 15/06</span><span style="color:#7C8B88;">Nghỉ</span></div>
+              <div style="display:flex;justify-content:space-between;font-size:13px;padding:9px 11px;background:#F6F9F8;border-radius:10px;"><span style="font-weight:600;">T2 · 16/06</span><span style="color:#7C8B88;">3 ca · Đống Đa</span></div>
+            </div>
+          </div>
+        </div>
+      </sc-if>
+
+      <!-- RECORDS -->
+      <sc-if value="{{ showRecords }}" hint-placeholder-val="{{ false }}">
+        <div>
+          <div style="display:flex;align-items:center;gap:10px;background:#fff;border:1.5px solid #DBE5E2;border-radius:13px;padding:0 14px;height:50px;">
+            <span class="msym" style="font-size:22px;color:#9AAAA6;">search</span>
+            <input placeholder="Tìm theo tên, CCCD, BHYT…" style="border:none;outline:none;flex:1;font-size:15px;font-family:inherit;background:transparent;">
+          </div>
+          <button onClick="{{ openCreate }}" style="width:100%;height:50px;margin-top:12px;display:flex;align-items:center;justify-content:center;gap:8px;border-radius:13px;border:1.5px dashed #0A6E5C;background:#F4FBF9;color:#0A6E5C;font-family:inherit;font-size:15px;font-weight:700;cursor:pointer;"><span class="msym" style="font-size:21px;">person_add</span>Tạo hồ sơ mới</button>
+          <div style="font-size:12.5px;color:#7C8B88;margin:14px 0 10px;font-weight:700;">HỒ SƠ GẦN ĐÂY · 5</div>
+          <div style="display:flex;flex-direction:column;gap:10px;">
+            <sc-for list="{{ records }}" as="p" hint-placeholder-count="5">
+              <button onClick="{{ p.onClick }}" style="display:flex;align-items:center;gap:13px;background:#fff;border:1px solid #E7EEEC;border-radius:16px;padding:13px;cursor:pointer;font-family:inherit;text-align:left;">
+                <div style="width:48px;height:48px;border-radius:13px;background:{{ p.color }};color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:16px;flex-shrink:0;">{{ p.initials }}</div>
+                <div style="flex:1;min-width:0;">
+                  <div style="font-size:15px;font-weight:700;display:flex;align-items:center;gap:6px;">{{ p.name }}<sc-if value="{{ p.pinned }}" hint-placeholder-val="{{ false }}"><span class="msym" style="font-size:16px;color:#DC2626;">push_pin</span></sc-if></div>
+                  <div style="font-size:12px;color:#9AAAA6;margin-top:1px;">{{ p.meta }}</div>
+                  <div style="font-size:11.5px;color:#0A6E5C;margin-top:3px;font-weight:600;">{{ p.cond }}</div>
+                </div>
+                <span class="msym" style="font-size:24px;color:#CBD9D6;">chevron_right</span>
+              </button>
+            </sc-for>
+          </div>
+        </div>
+      </sc-if>
+
+      <!-- PATIENT DETAIL -->
+      <sc-if value="{{ showPatient }}" hint-placeholder-val="{{ false }}">
+        <div>
+          <div style="background:#fff;border:1px solid #E7EEEC;border-radius:18px;padding:18px;display:flex;align-items:center;gap:14px;">
+            <div style="width:64px;height:64px;border-radius:18px;background:{{ pColor }};color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:24px;flex-shrink:0;">{{ pInitials }}</div>
+            <div style="flex:1;min-width:0;"><div style="font-size:19px;font-weight:800;">{{ pName }}</div><div style="font-size:13px;color:#7C8B88;margin-top:2px;">{{ pMeta }}</div></div>
+          </div>
+          <button onClick="{{ pinCurrent }}" style="{{ pinBtnStyle }}; width:100%; justify-content:center; margin-top:12px; height:52px;"><span class="msym" style="font-size:20px;">{{ pinIcon }}</span>{{ pinLabel }}</button>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px;">
+            <div style="background:#fff;border:1px solid #E7EEEC;border-radius:14px;padding:13px;"><div style="font-size:11px;color:#9AAAA6;">Nhóm máu</div><div style="font-size:17px;font-weight:800;color:#DC2626;">{{ pBlood }}</div></div>
+            <div style="background:#fff;border:1px solid #E7EEEC;border-radius:14px;padding:13px;"><div style="font-size:11px;color:#9AAAA6;">Khám gần nhất</div><div style="font-size:15px;font-weight:700;margin-top:2px;">{{ pLast }}</div></div>
+          </div>
+          <div style="background:#fff;border:1px solid #E7EEEC;border-radius:16px;padding:16px;margin-top:12px;">
+            <div style="font-size:14px;font-weight:800;margin-bottom:12px;">Thông tin hành chính</div>
+            <div style="display:flex;flex-direction:column;gap:11px;">
+              <div style="display:flex;justify-content:space-between;font-size:13.5px;"><span style="color:#9AAAA6;">Ngày sinh</span><span style="font-weight:600;">{{ pDob }}</span></div>
+              <div style="display:flex;justify-content:space-between;font-size:13.5px;"><span style="color:#9AAAA6;">Điện thoại</span><span style="font-weight:600;">{{ pPhone }}</span></div>
+              <div style="display:flex;justify-content:space-between;font-size:13.5px;"><span style="color:#9AAAA6;">CCCD</span><span style="font-weight:600;">{{ pCccd }}</span></div>
+              <div style="display:flex;justify-content:space-between;font-size:13.5px;"><span style="color:#9AAAA6;">BHYT</span><span style="font-weight:600;">{{ pBhyt }}</span></div>
+              <div style="font-size:13.5px;"><span style="color:#9AAAA6;">Địa chỉ: </span><span style="font-weight:600;">{{ pAddress }}</span></div>
+            </div>
+          </div>
+          <div style="background:#fff;border:1px solid #E7EEEC;border-radius:16px;padding:16px;margin-top:12px;">
+            <div style="font-size:14px;font-weight:800;margin-bottom:10px;">Tiền sử bệnh lý</div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <sc-for list="{{ pConditions }}" as="c" hint-placeholder-count="2"><span style="background:#E6F2F0;color:#0A6E5C;padding:7px 13px;border-radius:999px;font-size:13px;font-weight:700;">{{ c }}</span></sc-for>
+            </div>
+          </div>
+          <button onClick="{{ goMeasureForPatient }}" style="width:100%;height:56px;margin-top:14px;border:none;border-radius:14px;background:#0A6E5C;color:#fff;font-family:inherit;font-size:17px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;"><span class="msym" style="font-size:23px;">monitor_heart</span>Bắt đầu đo chỉ số</button>
+        </div>
+      </sc-if>
+
+      <!-- MEASURE MENU -->
+      <sc-if value="{{ showMeasureMenu }}" hint-placeholder-val="{{ false }}">
+        <div>
+          <div style="background:#fff;border:1px solid #E7EEEC;border-radius:16px;padding:14px;display:flex;align-items:center;gap:12px;">
+            <span class="msym" style="font-size:28px;color:#0A6E5C;">assignment_ind</span>
+            <div style="flex:1;"><div style="font-size:11.5px;color:#7C8B88;">Hồ sơ ca khám</div><div style="font-size:16px;font-weight:800;">{{ measurePatient }}</div></div>
+            <div style="text-align:right;"><div style="font-size:11.5px;color:#7C8B88;">Đã đo</div><div style="font-size:16px;font-weight:800;color:#0A6E5C;">{{ completedCount }}/5</div></div>
+          </div>
+          <div style="font-size:12.5px;color:#7C8B88;font-weight:700;margin:14px 0 10px;">CHỌN CHỈ SỐ CẦN ĐO</div>
+          <div style="display:flex;flex-direction:column;gap:10px;">
+            <sc-for list="{{ measureCards }}" as="d" hint-placeholder-count="5">
+              <button onClick="{{ d.onClick }}" style="display:flex;align-items:center;gap:13px;background:#fff;border:1px solid #E7EEEC;border-radius:16px;padding:14px;cursor:pointer;font-family:inherit;text-align:left;">
+                <div style="width:50px;height:50px;border-radius:14px;display:flex;align-items:center;justify-content:center;background:{{ d.tint }};flex-shrink:0;"><span class="msym" style="font-size:28px;color:{{ d.fg }};">{{ d.icon }}</span></div>
+                <div style="flex:1;min-width:0;"><div style="font-size:15.5px;font-weight:700;">{{ d.name }}</div><div style="font-size:12px;color:#9AAAA6;margin-top:1px;">Bình thường: {{ d.range }}</div></div>
+                <div style="text-align:right;"><div style="font-size:15px;{{ d.statusStyle }}">{{ d.resultText }}</div><sc-if value="{{ d.measured }}" hint-placeholder-val="{{ false }}"><span style="padding:3px 9px;border-radius:999px;font-size:10.5px;font-weight:700;{{ d.badgeStyle }}">{{ d.badge }}</span></sc-if></div>
+              </button>
+            </sc-for>
+          </div>
+          <sc-if value="{{ hasMeasures }}" hint-placeholder-val="{{ false }}">
+            <button onClick="{{ goResults }}" style="width:100%;height:54px;margin-top:14px;border:none;border-radius:14px;background:#0A6E5C;color:#fff;font-family:inherit;font-size:16px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;">Tổng hợp kết quả ca khám<span class="msym" style="font-size:20px;">arrow_forward</span></button>
+          </sc-if>
+        </div>
+      </sc-if>
+
+      <!-- MEASURE SCREEN -->
+      <sc-if value="{{ showMeasure }}" hint-placeholder-val="{{ false }}">
+        <div>
+          <div style="text-align:center;font-size:18px;font-weight:800;">{{ devName }}</div>
+          <div style="text-align:center;font-size:12.5px;color:#7C8B88;margin-top:2px;">Thiết bị: {{ devDevice }}</div>
+
+          <div style="display:flex;flex-direction:column;align-items:center;margin-top:18px;">
+            <div style="position:relative;width:190px;height:190px;display:flex;align-items:center;justify-content:center;">
+              <sc-if value="{{ msLoop }}" hint-placeholder-val="{{ true }}">
+                <div style="position:absolute;width:190px;height:190px;border-radius:50%;background:{{ devTint }};animation:vy-ripple 2s ease-out infinite;"></div>
+                <div style="position:absolute;width:190px;height:190px;border-radius:50%;background:{{ devTint }};animation:vy-ripple 2s ease-out infinite 1s;"></div>
+              </sc-if>
+              <div style="position:relative;width:140px;height:140px;border-radius:38px;background:{{ devTint }};display:flex;align-items:center;justify-content:center;animation:vy-breathe 2.4s ease-in-out infinite;"><span class="msym" style="font-size:72px;color:{{ devFg }};">{{ devIcon }}</span></div>
+            </div>
+
+            <sc-if value="{{ msDisconnected }}" hint-placeholder-val="{{ true }}"><div style="margin-top:18px;display:flex;align-items:center;gap:8px;background:#FEF3C7;color:#B45309;padding:8px 16px;border-radius:999px;font-size:14px;font-weight:700;"><span class="msym" style="font-size:19px;">bluetooth_disabled</span>Thiết bị chưa kết nối</div></sc-if>
+            <sc-if value="{{ msConnecting }}" hint-placeholder-val="{{ false }}"><div style="margin-top:18px;display:flex;align-items:center;gap:10px;"><span style="width:22px;height:22px;border:3px solid #CFE3DD;border-top-color:#0A6E5C;border-radius:50%;display:inline-block;animation:vy-spin .8s linear infinite;"></span><span style="font-size:15px;font-weight:700;color:#0A6E5C;">Đang kết nối Bluetooth…</span></div></sc-if>
+            <sc-if value="{{ msReady }}" hint-placeholder-val="{{ false }}"><div style="margin-top:18px;display:flex;align-items:center;gap:8px;background:#DCFCE7;color:#15803D;padding:8px 16px;border-radius:999px;font-size:14px;font-weight:700;"><span class="msym" style="font-size:19px;">bluetooth_connected</span>Thiết bị đã sẵn sàng</div></sc-if>
+
+            <sc-if value="{{ msMeasuring }}" hint-placeholder-val="{{ false }}">
+              <div style="display:flex;align-items:flex-end;gap:4px;height:38px;margin-top:18px;">
+                <span style="width:5px;height:100%;background:#0A6E5C;border-radius:4px;transform-origin:bottom;animation:vy-wave 1s ease-in-out infinite;"></span>
+                <span style="width:5px;height:100%;background:#0A6E5C;border-radius:4px;transform-origin:bottom;animation:vy-wave 1s ease-in-out infinite .15s;"></span>
+                <span style="width:5px;height:100%;background:#12A594;border-radius:4px;transform-origin:bottom;animation:vy-wave 1s ease-in-out infinite .3s;"></span>
+                <span style="width:5px;height:100%;background:#12A594;border-radius:4px;transform-origin:bottom;animation:vy-wave 1s ease-in-out infinite .45s;"></span>
+                <span style="width:5px;height:100%;background:#0A6E5C;border-radius:4px;transform-origin:bottom;animation:vy-wave 1s ease-in-out infinite .6s;"></span>
+                <span style="width:5px;height:100%;background:#12A594;border-radius:4px;transform-origin:bottom;animation:vy-wave 1s ease-in-out infinite .75s;"></span>
+              </div>
+              <div style="font-size:15px;font-weight:700;color:#0A6E5C;margin-top:14px;">Đang đo… giữ yên thiết bị</div>
+              <div style="width:240px;height:10px;border-radius:999px;background:#EDF3F1;margin-top:12px;overflow:hidden;"><div style="{{ progressBarStyle }}"></div></div>
+              <div style="font-size:13px;color:#7C8B88;margin-top:6px;">{{ progressPct }}</div>
+            </sc-if>
+          </div>
+
+          <!-- guidance -->
+          <sc-if value="{{ msLoop }}" hint-placeholder-val="{{ true }}">
+            <div style="background:#fff;border:1px solid #E7EEEC;border-radius:16px;padding:14px;margin-top:18px;display:flex;gap:12px;align-items:flex-start;">
+              <span class="msym" style="font-size:24px;color:#0A6E5C;flex-shrink:0;">lightbulb</span>
+              <div style="flex:1;"><div style="font-size:11.5px;font-weight:700;color:#0A6E5C;margin-bottom:3px;">HƯỚNG DẪN THAO TÁC</div><div style="font-size:13.5px;line-height:1.5;color:#3C4F4B;">{{ devGuide }}</div></div>
+            </div>
+            <button onClick="{{ toggleSpeak }}" style="{{ speakBtnStyle }}; width:100%; justify-content:center; margin-top:10px;"><span class="msym" style="font-size:20px;">{{ speakIcon }}</span>Phát hướng dẫn bằng giọng nói</button>
+          </sc-if>
+
+          <!-- result -->
+          <sc-if value="{{ msResult }}" hint-placeholder-val="{{ false }}">
+            <div style="background:#fff;border:1px solid #E7EEEC;border-radius:18px;padding:20px;margin-top:18px;text-align:center;">
+              <sc-if value="{{ msSuccess }}" hint-placeholder-val="{{ true }}"><div style="display:flex;align-items:center;justify-content:center;gap:8px;color:#15803D;"><span class="msym" style="font-size:26px;">check_circle</span><span style="font-size:16px;font-weight:800;">Đo thành công</span></div></sc-if>
+              <sc-if value="{{ msAbnormal }}" hint-placeholder-val="{{ false }}"><div style="display:flex;align-items:center;justify-content:center;gap:8px;color:#B91C1C;"><span class="msym" style="font-size:26px;">warning</span><span style="font-size:16px;font-weight:800;">Chỉ số bất thường</span></div></sc-if>
+              <div style="font-size:54px;font-weight:800;line-height:1;color:{{ resColor }};margin-top:14px;">{{ resValue }}</div>
+              <div style="font-size:15px;color:#7C8B88;margin-top:4px;">{{ resUnit }}</div>
+              <div style="font-size:12.5px;color:#9AAAA6;margin-top:8px;">Ngưỡng bình thường: {{ resRange }}</div>
+              <sc-if value="{{ msAbnormal }}" hint-placeholder-val="{{ false }}"><div style="background:#FEF2F2;border:1px solid #FBD5D5;border-radius:12px;padding:12px;font-size:12.5px;color:#B91C1C;line-height:1.5;margin-top:14px;text-align:left;"><b>Cảnh báo:</b> Giá trị vượt ngưỡng. Đề nghị đo lại sau 5 phút và đánh giá lâm sàng.</div></sc-if>
+            </div>
+            <div style="display:flex;gap:10px;margin-top:12px;">
+              <button onClick="{{ retryMeasure }}" style="flex:1;height:52px;border:1.5px solid #DBE5E2;border-radius:13px;background:#fff;color:#475569;font-family:inherit;font-size:15px;font-weight:700;cursor:pointer;">Đo lại</button>
+              <button onClick="{{ saveMeasure }}" style="flex:2;height:52px;border:none;border-radius:13px;background:#0A6E5C;color:#fff;font-family:inherit;font-size:15px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;"><span class="msym" style="font-size:20px;">save</span>Lưu vào hồ sơ</button>
+            </div>
+          </sc-if>
+
+          <!-- error -->
+          <sc-if value="{{ msError }}" hint-placeholder-val="{{ false }}">
+            <div style="background:#fff;border:1px solid #FBD5D5;border-radius:18px;padding:20px;margin-top:18px;text-align:center;">
+              <div style="width:66px;height:66px;border-radius:50%;background:#FEE2E2;display:flex;align-items:center;justify-content:center;margin:0 auto;"><span class="msym" style="font-size:38px;color:#DC2626;">error</span></div>
+              <div style="font-size:18px;font-weight:800;margin-top:12px;">Lỗi thiết bị</div>
+              <div style="font-size:13px;color:#5B6B68;margin-top:6px;line-height:1.5;">Mất kết nối với {{ devDevice }}. Kiểm tra nguồn & Bluetooth rồi thử lại.</div>
+            </div>
+            <button onClick="{{ retryMeasure }}" style="width:100%;height:54px;margin-top:12px;border:none;border-radius:14px;background:#DC2626;color:#fff;font-family:inherit;font-size:16px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;"><span class="msym" style="font-size:22px;">refresh</span>Thử lại</button>
+          </sc-if>
+
+          <!-- primary action -->
+          <sc-if value="{{ msDisconnected }}" hint-placeholder-val="{{ true }}">
+            <button onClick="{{ connectDevice }}" style="width:100%;height:58px;margin-top:18px;border:none;border-radius:14px;background:#0A6E5C;color:#fff;font-family:inherit;font-size:17px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;"><span class="msym" style="font-size:23px;">bluetooth_searching</span>Kết nối thiết bị</button>
+          </sc-if>
+          <sc-if value="{{ msReady }}" hint-placeholder-val="{{ false }}">
+            <button onClick="{{ startMeasure }}" style="width:100%;height:58px;margin-top:14px;border:none;border-radius:14px;background:#0A6E5C;color:#fff;font-family:inherit;font-size:17px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;"><span class="msym" style="font-size:25px;">play_circle</span>Bắt đầu đo</button>
+            <button onClick="{{ simulateError }}" style="width:100%;height:42px;margin-top:6px;border:none;border-radius:12px;background:transparent;color:#9AAAA6;font-family:inherit;font-size:13px;font-weight:600;cursor:pointer;">Mô phỏng lỗi thiết bị</button>
+          </sc-if>
+        </div>
+      </sc-if>
+
+      <!-- RESULTS -->
+      <sc-if value="{{ showResults }}" hint-placeholder-val="{{ false }}">
+        <div>
+          <div style="background:#fff;border:1px solid #E7EEEC;border-radius:18px;padding:16px;">
+            <div style="font-size:12px;color:#7C8B88;">Tổng hợp ca khám</div>
+            <div style="font-size:19px;font-weight:800;margin-top:2px;">{{ resultPatient }}</div>
+            <div style="display:flex;gap:10px;margin-top:12px;">
+              <div style="flex:1;text-align:center;background:#DCFCE7;border-radius:13px;padding:11px;"><div style="font-size:24px;font-weight:800;color:#15803D;">{{ normCount }}</div><div style="font-size:11px;color:#15803D;font-weight:600;">Bình thường</div></div>
+              <div style="flex:1;text-align:center;background:#FEE2E2;border-radius:13px;padding:11px;"><div style="font-size:24px;font-weight:800;color:#B91C1C;">{{ abnCount }}</div><div style="font-size:11px;color:#B91C1C;font-weight:600;">Bất thường</div></div>
+            </div>
+          </div>
+          <div style="background:#fff;border:1px solid #E7EEEC;border-radius:18px;padding:6px 6px 10px;margin-top:12px;">
+            <div style="font-size:13.5px;font-weight:800;padding:12px 12px 8px;">Chỉ số sinh tồn đã đo</div>
+            <sc-for list="{{ resultRows }}" as="r" hint-placeholder-count="1">
+              <div style="display:flex;align-items:center;gap:10px;padding:12px;border-top:1px solid #F0F4F3;">
+                <div style="flex:1;font-size:14.5px;font-weight:700;">{{ r.name }}</div>
+                <div style="font-size:16px;font-weight:800;{{ r.valStyle }}">{{ r.value }}</div>
+                <span style="padding:4px 10px;border-radius:999px;font-size:11px;font-weight:700;{{ r.badgeStyle }}">{{ r.badge }}</span>
+              </div>
+            </sc-for>
+          </div>
+          <div style="background:#fff;border:1px solid #E7EEEC;border-radius:18px;padding:16px;margin-top:12px;">
+            <div style="display:flex;align-items:center;gap:9px;margin-bottom:12px;"><span class="msym" style="font-size:26px;color:#0A6E5C;">cloud_sync</span><div style="font-size:16px;font-weight:800;">Đồng bộ App 365</div></div>
+            <sc-if value="{{ syncIdle }}" hint-placeholder-val="{{ true }}">
+              <div style="font-size:13.5px;color:#5B6B68;line-height:1.55;">Đẩy toàn bộ kết quả ca khám lên hồ sơ sức khỏe điện tử Medihome.</div>
+              <button onClick="{{ doSync }}" style="width:100%;height:54px;margin-top:14px;border:none;border-radius:14px;background:#0A6E5C;color:#fff;font-family:inherit;font-size:16px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;"><span class="msym" style="font-size:22px;">sync</span>Đồng bộ ngay</button>
+            </sc-if>
+            <sc-if value="{{ syncing }}" hint-placeholder-val="{{ false }}"><div style="display:flex;flex-direction:column;align-items:center;padding:10px 0;"><span style="width:40px;height:40px;border:4px solid #CFE3DD;border-top-color:#0A6E5C;border-radius:50%;animation:vy-spin .8s linear infinite;"></span><div style="font-size:15px;font-weight:700;margin-top:12px;color:#0A6E5C;">Đang đồng bộ…</div></div></sc-if>
+            <sc-if value="{{ syncDone }}" hint-placeholder-val="{{ false }}"><div style="display:flex;flex-direction:column;align-items:center;padding:10px 0;"><div style="width:56px;height:56px;border-radius:50%;background:#DCFCE7;display:flex;align-items:center;justify-content:center;"><span class="msym" style="font-size:34px;color:#15803D;">cloud_done</span></div><div style="font-size:16px;font-weight:800;margin-top:12px;color:#15803D;">Đã đồng bộ thành công</div><div style="font-size:12.5px;color:#7C8B88;margin-top:3px;">Hồ sơ đã cập nhật trên App 365</div></div></sc-if>
+          </div>
+        </div>
+      </sc-if>
+
+      <!-- CHAT -->
+      <sc-if value="{{ showChat }}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex;flex-direction:column;min-height:100%;">
+          <div style="display:flex;align-items:flex-start;gap:10px;background:#FFF8E6;border:1px solid #F5E2A8;border-radius:12px;padding:11px 14px;margin-bottom:14px;">
+            <span class="msym" style="font-size:21px;color:#B45309;flex-shrink:0;">info</span>
+            <div style="font-size:12px;color:#92610A;line-height:1.45;font-weight:600;">AI chỉ hỗ trợ tham khảo, không thay thế chẩn đoán và chỉ định của bác sĩ.</div>
+          </div>
+          <div style="flex:1;">
+            <sc-for list="{{ chatRendered }}" as="m" hint-placeholder-count="2">
+              <div style="{{ m.rowStyle }}">
+                <sc-if value="{{ m.isAi }}" hint-placeholder-val="{{ true }}"><div style="width:34px;height:34px;border-radius:50%;background:#0A6E5C;display:flex;align-items:center;justify-content:center;flex-shrink:0;"><span class="msym" style="font-size:20px;color:#fff;">smart_toy</span></div></sc-if>
+                <div style="{{ m.bubbleStyle }}">{{ m.text }}</div>
+              </div>
+            </sc-for>
+          </div>
+          <div style="position:sticky;bottom:0;display:flex;align-items:center;gap:8px;background:#fff;border:1.5px solid #DBE5E2;border-radius:14px;padding:6px 6px 6px 14px;margin-top:8px;">
+            <input value="{{ chatInput }}" onInput="{{ onChatInput }}" onKeyDown="{{ onChatKey }}" placeholder="Hỏi về chỉ số, triệu chứng…" style="border:none;outline:none;flex:1;font-size:15px;font-family:inherit;background:transparent;height:42px;">
+            <button onClick="{{ sendChat }}" style="width:46px;height:46px;border-radius:12px;border:none;background:#0A6E5C;color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;"><span class="msym" style="font-size:22px;">send</span></button>
+          </div>
+        </div>
+      </sc-if>
+
+      <!-- TEST -->
+      <sc-if value="{{ showTest }}" hint-placeholder-val="{{ false }}">
+        <div>
+          <div style="font-size:12.5px;color:#7C8B88;font-weight:700;margin-bottom:10px;">CHỌN LOẠI TEST NHANH</div>
+          <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:10px;">
+            <sc-for list="{{ testKitCards }}" as="k" hint-placeholder-count="7">
+              <button onClick="{{ k.onClick }}" style="text-align:left;background:#fff;border:1px solid #E7EEEC;border-radius:16px;padding:14px;cursor:pointer;font-family:inherit;display:flex;flex-direction:column;gap:10px;min-height:120px;">
+                <div style="width:44px;height:44px;border-radius:12px;background:#EEF0FE;display:flex;align-items:center;justify-content:center;"><span class="msym" style="font-size:25px;color:#4F46E5;">science</span></div>
+                <div style="flex:1;"><div style="font-size:14.5px;font-weight:700;line-height:1.2;">{{ k.name }}</div><div style="font-size:11px;color:#9AAAA6;margin-top:2px;">{{ k.sub }}</div></div>
+                <span style="{{ k.chipStyle }};align-self:flex-start;">{{ k.result }}</span>
+              </button>
+            </sc-for>
+          </div>
+        </div>
+      </sc-if>
+
+      <!-- RISK -->
+      <sc-if value="{{ showRisk }}" hint-placeholder-val="{{ false }}">
+        <div>
+          <div style="font-size:12.5px;color:#7C8B88;font-weight:700;margin-bottom:10px;">TIÊU CHUẨN VN & QUỐC TẾ · chạm xem chi tiết</div>
+          <div style="display:flex;flex-direction:column;gap:10px;">
+            <sc-for list="{{ riskCards }}" as="r" hint-placeholder-count="6">
+              <button onClick="{{ r.onClick }}" style="text-align:left;background:#fff;border:1px solid #E7EEEC;border-radius:16px;padding:14px;cursor:pointer;font-family:inherit;display:flex;align-items:center;gap:13px;">
+                <div style="{{ r.dotStyle }}"><span class="msym" style="font-size:24px;">health_metrics</span></div>
+                <div style="flex:1;min-width:0;"><div style="font-size:15px;font-weight:700;">{{ r.name }}</div><div style="font-size:11.5px;color:#9AAAA6;margin-top:1px;">{{ r.std }}</div><div style="font-size:13px;color:#5B6B68;margin-top:4px;font-weight:600;">{{ r.score }}</div></div>
+                <span style="{{ r.chipStyle }}">{{ r.level }}</span>
+              </button>
+            </sc-for>
+          </div>
+        </div>
+      </sc-if>
+
+      <!-- UTILITIES -->
+      <sc-if value="{{ showUtilities }}" hint-placeholder-val="{{ false }}">
+        <div>
+          <div style="font-size:12.5px;color:#7C8B88;font-weight:700;margin-bottom:10px;">TÍNH NĂNG NÂNG CAO</div>
+          <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:10px;">
+            <sc-for list="{{ utilityCards }}" as="u" hint-placeholder-count="6">
+              <button onClick="{{ u.onClick }}" style="text-align:left;background:#fff;border:1px solid #E7EEEC;border-radius:16px;padding:15px;cursor:pointer;font-family:inherit;display:flex;flex-direction:column;gap:10px;min-height:120px;">
+                <div style="width:46px;height:46px;border-radius:13px;display:flex;align-items:center;justify-content:center;background:{{ u.tint }};"><span class="msym" style="font-size:26px;color:{{ u.fg }};">{{ u.icon }}</span></div>
+                <div><div style="font-size:14.5px;font-weight:700;line-height:1.2;">{{ u.title }}</div><div style="font-size:11px;color:#9AAAA6;margin-top:3px;">{{ u.sub }}</div></div>
+              </button>
+            </sc-for>
+          </div>
+        </div>
+      </sc-if>
+
+      <!-- SITEMAP -->
+      <sc-if value="{{ showSitemap }}" hint-placeholder-val="{{ false }}">
+        <div>
+          <div style="background:#fff;border:1px solid #E7EEEC;border-radius:18px;padding:18px;">
+            <div style="font-size:15px;font-weight:800;margin-bottom:14px;">Luồng ca khám chính</div>
+            <div style="display:flex;flex-direction:column;align-items:center;gap:6px;">
+              <div style="width:100%;background:#0A6E5C;color:#fff;border-radius:12px;padding:12px;font-size:14px;font-weight:700;display:flex;align-items:center;gap:8px;justify-content:center;"><span class="msym" style="font-size:19px;">login</span>Đăng nhập</div>
+              <span class="msym" style="font-size:20px;color:#9AAAA6;">arrow_downward</span>
+              <div style="width:100%;background:#E6F2F0;color:#0A6E5C;border-radius:12px;padding:12px;font-size:14px;font-weight:700;display:flex;align-items:center;gap:8px;justify-content:center;"><span class="msym" style="font-size:19px;">event</span>Chọn lịch khám / bệnh nhân</div>
+              <span class="msym" style="font-size:20px;color:#9AAAA6;">arrow_downward</span>
+              <div style="width:100%;background:#E6F2F0;color:#0A6E5C;border-radius:12px;padding:12px;font-size:14px;font-weight:700;display:flex;align-items:center;gap:8px;justify-content:center;"><span class="msym" style="font-size:19px;">push_pin</span>Ghim hồ sơ</div>
+              <span class="msym" style="font-size:20px;color:#9AAAA6;">arrow_downward</span>
+              <div style="width:100%;background:#E6F2F0;color:#0A6E5C;border-radius:12px;padding:12px;font-size:14px;font-weight:700;display:flex;align-items:center;gap:8px;justify-content:center;"><span class="msym" style="font-size:19px;">monitor_heart</span>Đo chỉ số → Xét nghiệm</div>
+              <span class="msym" style="font-size:20px;color:#9AAAA6;">arrow_downward</span>
+              <div style="width:100%;background:#E6F2F0;color:#0A6E5C;border-radius:12px;padding:12px;font-size:14px;font-weight:700;display:flex;align-items:center;gap:8px;justify-content:center;"><span class="msym" style="font-size:19px;">fact_check</span>Lưu kết quả</div>
+              <span class="msym" style="font-size:20px;color:#9AAAA6;">arrow_downward</span>
+              <div style="width:100%;background:#0A6E5C;color:#fff;border-radius:12px;padding:12px;font-size:14px;font-weight:700;display:flex;align-items:center;gap:8px;justify-content:center;"><span class="msym" style="font-size:19px;">cloud_sync</span>Đồng bộ App 365</div>
+            </div>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:12px;">
+            <div style="background:#fff;border:1px solid #E7EEEC;border-radius:14px;padding:14px;"><div style="font-size:13px;font-weight:800;color:#0A6E5C;">1 · Xác thực</div><div style="font-size:11.5px;color:#5B6B68;line-height:1.6;margin-top:6px;">Đăng nhập TK/SĐT<br>OTP reset MK</div></div>
+            <div style="background:#fff;border:1px solid #E7EEEC;border-radius:14px;padding:14px;"><div style="font-size:13px;font-weight:800;color:#0A6E5C;">2 · Trang chủ</div><div style="font-size:11.5px;color:#5B6B68;line-height:1.6;margin-top:6px;">Dashboard card<br>Ghim HSSK</div></div>
+            <div style="background:#fff;border:1px solid #E7EEEC;border-radius:14px;padding:14px;"><div style="font-size:13px;font-weight:800;color:#0A6E5C;">3 · Hồ sơ</div><div style="font-size:11.5px;color:#5B6B68;line-height:1.6;margin-top:6px;">Tra cứu · Tạo<br>Quét QR CCCD</div></div>
+            <div style="background:#fff;border:1px solid #E7EEEC;border-radius:14px;padding:14px;"><div style="font-size:13px;font-weight:800;color:#0A6E5C;">4 · Đo chỉ số</div><div style="font-size:11.5px;color:#5B6B68;line-height:1.6;margin-top:6px;">5 thiết bị<br>5 trạng thái đo</div></div>
+            <div style="background:#fff;border:1px solid #E7EEEC;border-radius:14px;padding:14px;"><div style="font-size:13px;font-weight:800;color:#0A6E5C;">5 · Xét nghiệm</div><div style="font-size:11.5px;color:#5B6B68;line-height:1.6;margin-top:6px;">7 test nhanh<br>Chụp ảnh que</div></div>
+            <div style="background:#fff;border:1px solid #E7EEEC;border-radius:14px;padding:14px;"><div style="font-size:13px;font-weight:800;color:#0A6E5C;">6 · Nâng cao</div><div style="font-size:11.5px;color:#5B6B68;line-height:1.6;margin-top:6px;">ChatAI · Tầm soát<br>Video call</div></div>
+          </div>
+        </div>
+      </sc-if>
+
+    </div>
+
+    <!-- BOTTOM NAV -->
+    <div style="background:#fff;border-top:1px solid #E4ECEA;padding:8px 12px 22px;display:flex;align-items:flex-end;justify-content:space-between;flex-shrink:0;">
+      <button onClick="{{ tabGoHome }}" style="flex:1;background:none;border:none;cursor:pointer;font-family:inherit;display:flex;flex-direction:column;align-items:center;gap:3px;color:{{ cHome }};"><span class="msym" style="font-size:25px;">home</span><span style="font-size:10.5px;font-weight:700;">Trang chủ</span></button>
+      <button onClick="{{ tabGoSchedule }}" style="flex:1;background:none;border:none;cursor:pointer;font-family:inherit;display:flex;flex-direction:column;align-items:center;gap:3px;color:{{ cSched }};"><span class="msym" style="font-size:25px;">event</span><span style="font-size:10.5px;font-weight:700;">Lịch</span></button>
+      <button onClick="{{ tabGoMeasure }}" style="flex:1;background:none;border:none;cursor:pointer;font-family:inherit;display:flex;flex-direction:column;align-items:center;gap:5px;">
+        <div style="width:54px;height:54px;border-radius:50%;background:#0A6E5C;display:flex;align-items:center;justify-content:center;margin-top:-22px;box-shadow:0 8px 18px rgba(10,110,92,.35);border:4px solid #fff;"><span class="msym" style="font-size:28px;color:#fff;">monitor_heart</span></div>
+        <span style="font-size:10.5px;font-weight:700;color:{{ cMeasure }};">Đo</span>
+      </button>
+      <button onClick="{{ tabGoChat }}" style="flex:1;background:none;border:none;cursor:pointer;font-family:inherit;display:flex;flex-direction:column;align-items:center;gap:3px;color:{{ cChat }};"><span class="msym" style="font-size:25px;">smart_toy</span><span style="font-size:10.5px;font-weight:700;">ChatAI</span></button>
+      <button onClick="{{ tabGoRecords }}" style="flex:1;background:none;border:none;cursor:pointer;font-family:inherit;display:flex;flex-direction:column;align-items:center;gap:3px;color:{{ cRec }};"><span class="msym" style="font-size:25px;">folder_shared</span><span style="font-size:10.5px;font-weight:700;">Hồ sơ</span></button>
+    </div>
+  </sc-if>
+
+  <!-- ============ OVERLAYS ============ -->
+  <sc-if value="{{ createOpen }}" hint-placeholder-val="{{ false }}">
+    <div onClick="{{ closeCreate }}" style="position:absolute;inset:0;z-index:80;background:rgba(15,38,34,.5);display:flex;align-items:flex-end;">
+      <div style="width:100%;background:#fff;border-radius:28px 28px 0 0;padding:22px 20px 30px;animation:vy-sheet .25s ease;">
+        <div style="width:42px;height:5px;border-radius:3px;background:#DBE5E2;margin:0 auto 16px;"></div>
+        <div style="font-size:19px;font-weight:800;margin-bottom:16px;">Tạo hồ sơ sức khỏe</div>
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          <button onClick="{{ closeCreate }}" style="display:flex;align-items:center;gap:13px;border:1.5px solid #CFE3DD;background:#F4FBF9;border-radius:15px;padding:15px;cursor:pointer;font-family:inherit;text-align:left;"><div style="width:48px;height:48px;border-radius:13px;background:#0A6E5C;color:#fff;display:flex;align-items:center;justify-content:center;flex-shrink:0;"><span class="msym" style="font-size:26px;">qr_code_scanner</span></div><div><div style="font-size:15px;font-weight:700;">Quét QR từ CCCD / BHYT</div><div style="font-size:12px;color:#7C8B88;margin-top:1px;">Tự động điền — nhanh nhất</div></div></button>
+          <button onClick="{{ closeCreate }}" style="display:flex;align-items:center;gap:13px;border:1.5px solid #E4ECEA;background:#fff;border-radius:15px;padding:15px;cursor:pointer;font-family:inherit;text-align:left;"><div style="width:48px;height:48px;border-radius:13px;background:#EAF1FD;color:#1565C0;display:flex;align-items:center;justify-content:center;flex-shrink:0;"><span class="msym" style="font-size:26px;">bolt</span></div><div><div style="font-size:15px;font-weight:700;">Tạo hồ sơ nhanh</div><div style="font-size:12px;color:#7C8B88;margin-top:1px;">Họ tên + Năm sinh + SĐT</div></div></button>
+          <button onClick="{{ closeCreate }}" style="display:flex;align-items:center;gap:13px;border:1.5px solid #E4ECEA;background:#fff;border-radius:15px;padding:15px;cursor:pointer;font-family:inherit;text-align:left;"><div style="width:48px;height:48px;border-radius:13px;background:#F1F0F4;color:#475569;display:flex;align-items:center;justify-content:center;flex-shrink:0;"><span class="msym" style="font-size:26px;">edit_note</span></div><div><div style="font-size:15px;font-weight:700;">Tạo mới — nhập tay</div><div style="font-size:12px;color:#7C8B88;margin-top:1px;">Nhập đầy đủ thông tin</div></div></button>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ hasSelectedKit }}" hint-placeholder-val="{{ false }}">
+    <div onClick="{{ closeKit }}" style="position:absolute;inset:0;z-index:80;background:rgba(15,38,34,.5);display:flex;align-items:flex-end;">
+      <div style="width:100%;background:#fff;border-radius:28px 28px 0 0;padding:22px 20px 30px;animation:vy-sheet .25s ease;">
+        <div style="width:42px;height:5px;border-radius:3px;background:#DBE5E2;margin:0 auto 14px;"></div>
+        <div style="font-size:18px;font-weight:800;">Ghi nhận kết quả</div>
+        <div style="font-size:14px;color:#0A6E5C;font-weight:700;margin-top:3px;margin-bottom:16px;">{{ selectedKitName }}</div>
+        <div style="height:130px;border:2px dashed #CFE3DD;border-radius:15px;background:#F6FBF9;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;margin-bottom:16px;"><span class="msym" style="font-size:40px;color:#0A6E5C;">add_a_photo</span><div style="font-size:13px;font-weight:700;color:#0A6E5C;">Chụp ảnh que test</div></div>
+        <div style="font-size:13px;font-weight:700;color:#3C4F4B;margin-bottom:10px;">Kết quả đọc được</div>
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          <sc-for list="{{ kitResultOptions }}" as="o" hint-placeholder-count="3"><button onClick="{{ o.onClick }}" style="{{ o.style }}">{{ o.label }}</button></sc-for>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ hasRisk }}" hint-placeholder-val="{{ false }}">
+    <div onClick="{{ closeRisk }}" style="position:absolute;inset:0;z-index:80;background:rgba(15,38,34,.5);display:flex;align-items:flex-end;">
+      <div style="width:100%;background:#fff;border-radius:28px 28px 0 0;padding:22px 20px 30px;animation:vy-sheet .25s ease;">
+        <div style="width:42px;height:5px;border-radius:3px;background:#DBE5E2;margin:0 auto 14px;"></div>
+        <div style="font-size:19px;font-weight:800;">{{ srName }}</div>
+        <div style="font-size:12.5px;color:#7C8B88;margin-top:2px;">Tiêu chuẩn: {{ srStd }}</div>
+        <div style="display:flex;gap:10px;margin-top:16px;">
+          <div style="flex:1;background:#F6F9F8;border-radius:14px;padding:14px;text-align:center;"><div style="font-size:11px;color:#9AAAA6;">Mức nguy cơ</div><div style="font-size:19px;font-weight:800;margin-top:3px;color:#0A6E5C;">{{ srLevel }}</div></div>
+          <div style="flex:1;background:#F6F9F8;border-radius:14px;padding:14px;text-align:center;"><div style="font-size:11px;color:#9AAAA6;">Điểm / Giá trị</div><div style="font-size:19px;font-weight:800;margin-top:3px;">{{ srScore }}</div></div>
+        </div>
+        <div style="background:#F4FBF9;border:1px solid #CFE3DD;border-radius:14px;padding:14px;margin-top:14px;font-size:13.5px;color:#3C4F4B;line-height:1.55;"><b style="color:#0A6E5C;">Khuyến nghị:</b> {{ srNote }}</div>
+        <button onClick="{{ closeRisk }}" style="width:100%;height:52px;margin-top:14px;border:none;border-radius:14px;background:#0A6E5C;color:#fff;font-family:inherit;font-size:16px;font-weight:700;cursor:pointer;">Lưu vào hồ sơ</button>
+      </div>
+    </div>
+  </sc-if>
+
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:414,&quot;height&quot;:868}}">
+class Component extends DCLogic {
+  state = {
+    screen: 'login', loggedIn: false, loginMode: 'account',
+    selectedPatient: null, pinnedPatient: null,
+    measureDevice: 'bp', measureState: 'disconnected', measureProgress: 0, currentResult: null,
+    completedMeasures: [], syncState: 'idle',
+    chatInput: '', chatMessages: [{ role: 'ai', text: 'Xin chào! Tôi là Trợ lý Y khoa AI. Tôi có thể giúp tra cứu kiến thức y tế cơ bản, giải thích chỉ số và gợi ý hướng xử trí. Bạn cần hỗ trợ gì?' }],
+    selectedKit: null, testResults: {}, selectedRisk: null,
+    speaking: false, clock: '08:24', today: 'Thứ Bảy, 14/06/2026', createOpen: false,
+  };
+
+  patients = [
+    { id: 'BN001', name: 'Nguyễn Văn Bình', age: 68, gender: 'Nam', dob: '12/04/1958', phone: '0912 345 678', address: 'Tổ 4, P. Nghĩa Đô, Cầu Giấy, Hà Nội', cccd: '001 058 012 345', bhyt: 'GD4 01 058 01234', blood: 'O', conditions: ['Tăng huyết áp', 'Đái tháo đường týp 2'], initials: 'NB', color: '#0A6E5C', last: '02/06/2026' },
+    { id: 'BN002', name: 'Trần Thị Hoa', age: 54, gender: 'Nữ', dob: '08/09/1971', phone: '0987 654 321', address: 'Số 23, ngõ 12, P. Dịch Vọng, Cầu Giấy, Hà Nội', cccd: '001 171 008 921', bhyt: 'GD4 01 171 00892', blood: 'A', conditions: ['Rối loạn lipid máu'], initials: 'TH', color: '#C2410C', last: '21/05/2026' },
+    { id: 'BN003', name: 'Phạm Thị Lan', age: 72, gender: 'Nữ', dob: '30/11/1953', phone: '0903 222 114', address: 'Số 8, P. Quan Hoa, Cầu Giấy, Hà Nội', cccd: '001 153 011 002', bhyt: 'HT2 01 153 01100', blood: 'B', conditions: ['Suy tim', 'Tăng huyết áp'], initials: 'PL', color: '#7C3AED', last: '28/05/2026' },
+    { id: 'BN004', name: 'Hoàng Văn Sơn', age: 60, gender: 'Nam', dob: '15/02/1966', phone: '0938 776 221', address: 'Số 45, P. Trung Hòa, Cầu Giấy, Hà Nội', cccd: '001 066 002 778', bhyt: 'GD4 01 066 00277', blood: 'O', conditions: ['Đái tháo đường týp 2'], initials: 'HS', color: '#1565C0', last: '10/05/2026' },
+    { id: 'BN005', name: 'Lê Minh Quân', age: 45, gender: 'Nam', dob: '03/07/1981', phone: '0911 004 556', address: 'Số 12, P. Yên Hòa, Cầu Giấy, Hà Nội', cccd: '001 081 003 441', bhyt: 'GD4 01 081 00344', blood: 'A', conditions: ['Khỏe mạnh'], initials: 'LQ', color: '#0E7490', last: '—' },
+  ];
+
+  schedule = [
+    { time: '08:30', pid: 'BN001', type: 'Khám định kỳ', loc: 'Nhà BN · Cầu Giấy', status: 'next' },
+    { time: '09:15', pid: 'BN002', type: 'Tầm soát tim mạch', loc: 'Trạm y tế Dịch Vọng', status: 'upcoming' },
+    { time: '10:30', pid: 'BN003', type: 'Theo dõi huyết áp', loc: 'Nhà BN · Quan Hoa', status: 'upcoming' },
+    { time: '13:30', pid: 'BN004', type: 'Xét nghiệm đường huyết', loc: 'Trạm y tế Trung Hòa', status: 'upcoming' },
+    { time: '15:00', pid: 'BN005', type: 'Khám sức khỏe tổng quát', loc: 'Cơ quan · Trung Hòa', status: 'upcoming' },
+  ];
+
+  devicesOrder = ['temp', 'spo2', 'bp', 'ecg', 'glucose'];
+  devicesMap = {
+    temp: { key: 'temp', name: 'Nhiệt độ cơ thể', short: 'Nhiệt độ', icon: 'device_thermostat', unit: '°C', value: '36.8', abnormal: false, range: '36.0 – 37.5 °C', device: 'Beurer FT-95', connectMs: 1400, guide: 'Hướng đầu nhiệt kế hồng ngoại vào giữa trán, cách da 3–5 cm, giữ yên cho đến khi nghe tiếng bíp.', tint: '#FEF1F1', fg: '#DC2626' },
+    spo2: { key: 'spo2', name: 'Nồng độ oxy máu (SpO₂)', short: 'SpO₂', icon: 'spo2', unit: '%', value: '97', abnormal: false, range: '95 – 100 %', device: 'iHealth Air PO3M', connectMs: 1600, guide: 'Kẹp cảm biến vào đầu ngón trỏ, lòng bàn tay hướng xuống. Giữ tay yên và không nói chuyện khi đo.', tint: '#EAF1FD', fg: '#1565C0' },
+    bp: { key: 'bp', name: 'Huyết áp', short: 'Huyết áp', icon: 'blood_pressure', unit: 'mmHg', value: '158/95', abnormal: true, range: '< 120/80 mmHg', device: 'Omron HEM-7361T', connectMs: 1600, guide: 'Quấn vòng bít quanh bắp tay, mép dưới cách khuỷu 2 cm. Ngồi thẳng, thả lỏng tay ngang tim.', tint: '#E8F6F1', fg: '#0E8C7F' },
+    ecg: { key: 'ecg', name: 'Điện tâm đồ (ECG)', short: 'ECG', icon: 'cardiology', unit: '', value: 'Nhịp xoang · 78 bpm', abnormal: false, range: 'Nhịp xoang đều', device: 'AliveCor KardiaMobile', connectMs: 1800, guide: 'Đặt 3 điện cực theo sơ đồ (RA, LA, LL). Người bệnh nằm yên, thở đều trong suốt 30 giây ghi.', tint: '#EEF0FE', fg: '#4F46E5' },
+    glucose: { key: 'glucose', name: 'Đường huyết mao mạch', short: 'Đường huyết', icon: 'glucose', unit: 'mmol/L', value: '8.9', abnormal: true, range: '4.0 – 7.8 mmol/L', device: 'Accu-Chek Guide', connectMs: 1300, guide: 'Sát khuẩn đầu ngón tay, dùng kim chích lấy một giọt máu và chạm vào đầu que thử đã gắn máy.', tint: '#FFF4E5', fg: '#C2410C' },
+  };
+
+  testKits = [
+    { key: 'cov', name: 'SARS-CoV-2', sub: 'Kháng nguyên' },
+    { key: 'flu', name: 'Cúm A / B', sub: 'FluA · FluB' },
+    { key: 'adv', name: 'Adenovirus', sub: 'ADV' },
+    { key: 'rsv', name: 'Virus hợp bào', sub: 'RSV' },
+    { key: 'dengue', name: 'Sốt xuất huyết', sub: 'Dengue NS1' },
+    { key: 'malaria', name: 'Sốt rét', sub: 'Malaria Pf/Pv' },
+    { key: 'crp', name: 'CRP · Màng não', sub: 'Định lượng' },
+  ];
+
+  riskItems = [
+    { key: 'cvd', name: 'Tim mạch mạn tính', std: 'SCORE2 · Framingham', level: 'Trung bình', score: '12% / 10 năm', tone: 'warn', note: 'Nguy cơ biến cố tim mạch 10 năm ở mức trung bình. Khuyến nghị kiểm soát huyết áp & lipid, tái khám sau 3 tháng.' },
+    { key: 'dm', name: 'Đái tháo đường', std: 'FINDRISC', level: 'Cao', score: '18 / 26 điểm', tone: 'bad', note: 'Nguy cơ cao mắc ĐTĐ trong 10 năm. Đề nghị xét nghiệm HbA1c và tư vấn chế độ ăn, vận động.' },
+    { key: 'htn', name: 'Tăng huyết áp', std: 'Phân độ THA – Bộ Y tế', level: 'Độ 1', score: '150 / 92 mmHg', tone: 'warn', note: 'Huyết áp ở ngưỡng THA độ 1. Theo dõi tại nhà 7 ngày, hạn chế muối, cân nhắc điều trị.' },
+    { key: 'arr', name: 'Rối loạn nhịp tim', std: 'CHA₂DS₂-VASc', level: 'Thấp', score: '2 điểm', tone: 'ok', note: 'Chưa ghi nhận rối loạn nhịp đáng kể trên ECG. Tiếp tục theo dõi định kỳ.' },
+    { key: 'mh', name: 'Sức khỏe tâm thần', std: 'PHQ-9 · GAD-7', level: 'Bình thường', score: '4 / 27 điểm', tone: 'ok', note: 'Không có dấu hiệu trầm cảm/lo âu cần can thiệp. Khuyến khích duy trì lối sống lành mạnh.' },
+    { key: 'men', name: 'Viêm não mô cầu', std: 'Sàng lọc triệu chứng', level: 'Thấp', score: 'Âm tính', tone: 'ok', note: 'Không có triệu chứng cảnh báo. Tư vấn tiêm vắc-xin phòng ngừa nếu chưa tiêm.' },
+  ];
+
+  componentDidMount() { this.tick(); this._clock = setInterval(() => this.tick(), 1000); }
+  componentWillUnmount() { clearInterval(this._clock); this.clearTimers(); }
+  clearTimers() { clearTimeout(this._t); clearInterval(this._iv); }
+  tick() {
+    const d = new Date();
+    const hh = String(d.getHours()).padStart(2, '0');
+    const mm = String(d.getMinutes()).padStart(2, '0');
+    if (this.state.clock !== hh + ':' + mm) this.setState({ clock: hh + ':' + mm });
+  }
+
+  getPatient(id) { return this.patients.find(p => p.id === id); }
+  go(s) { this.clearTimers(); this.setState({ screen: s, createOpen: false }); }
+  doLogin() { this.setState({ loggedIn: true, screen: 'home' }); }
+  doLogout() { this.clearTimers(); this.setState({ loggedIn: false, screen: 'login' }); }
+
+  selectPatient(p) { this.setState({ selectedPatient: p, screen: 'patient' }); }
+  pinPatient(p) { this.setState({ pinnedPatient: p }); }
+
+  openMeasure(key) { this.clearTimers(); this.setState({ screen: 'measure', measureDevice: key, measureState: 'disconnected', measureProgress: 0, currentResult: null }); }
+  connectDevice() { const dev = this.devicesMap[this.state.measureDevice]; this.setState({ measureState: 'connecting' }); this._t = setTimeout(() => this.setState({ measureState: 'ready' }), dev.connectMs); }
+  startMeasure() {
+    this.setState({ measureState: 'measuring', measureProgress: 0 });
+    this._iv = setInterval(() => {
+      this.setState(s => {
+        const p = Math.min(100, s.measureProgress + 4);
+        if (p >= 100) {
+          clearInterval(this._iv);
+          const dev = this.devicesMap[s.measureDevice];
+          return { measureProgress: 100, measureState: dev.abnormal ? 'abnormal' : 'success', currentResult: dev };
+        }
+        return { measureProgress: p };
+      });
+    }, 110);
+  }
+  simulateError() { this.clearTimers(); this.setState({ measureState: 'error' }); }
+  retryMeasure() { this.setState({ measureState: 'ready', measureProgress: 0 }); }
+  saveMeasure() {
+    const dev = this.devicesMap[this.state.measureDevice];
+    this.setState(s => {
+      const rest = s.completedMeasures.filter(m => m.key !== dev.key);
+      return { completedMeasures: [...rest, { key: dev.key, name: dev.short, value: dev.value, unit: dev.unit, abnormal: dev.abnormal, time: s.clock }], screen: 'measureMenu' };
+    });
+  }
+  doSync() { this.setState({ syncState: 'syncing' }); this._t = setTimeout(() => this.setState({ syncState: 'done' }), 2200); }
+
+  sendChat() {
+    const t = this.state.chatInput.trim();
+    if (!t) return;
+    const replies = [
+      'Huyết áp 158/95 mmHg tương ứng Tăng huyết áp độ 1 (theo phân độ của Bộ Y tế). Nên đo lại sau 5–10 phút nghỉ ngơi, hạn chế muối và theo dõi tại nhà. Nếu kèm đau đầu, chóng mặt thì cần đánh giá thêm.',
+      'SpO₂ ≥ 95% được xem là bình thường ở người trưởng thành. Dưới 92% cần đánh giá hô hấp và cân nhắc thở oxy. Lưu ý đo khi tay ấm và giữ yên.',
+      'Đường huyết 8.9 mmol/L sau ăn ở mức cao hơn ngưỡng mục tiêu. Nên kiểm tra lại lúc đói và xét nghiệm HbA1c để đánh giá kiểm soát đường huyết.',
+    ];
+    this.setState(s => ({
+      chatInput: '',
+      chatMessages: [...s.chatMessages, { role: 'user', text: t }, { role: 'ai', text: replies[s.chatMessages.length % replies.length] }],
+    }));
+  }
+  onChatInput(e) { this.setState({ chatInput: e.target.value }); }
+  onChatKey(e) { if (e.key === 'Enter') this.sendChat(); }
+
+  openKit(k) { this.setState({ selectedKit: k }); }
+  setTestResult(key, res) { this.setState(s => ({ testResults: { ...s.testResults, [key]: res }, selectedKit: null })); }
+  openRisk(k) { this.setState({ selectedRisk: k }); }
+  toggleSpeak() { this.setState(s => ({ speaking: !s.speaking })); }
+
+  renderVals() {
+    const s = this.state;
+    const titles = { home: 'Trang chủ', schedule: 'Lịch khám', records: 'Quản lý sức khỏe', patient: 'Hồ sơ bệnh nhân', measureMenu: 'Đo chỉ số', measure: 'Đo chỉ số', results: 'Kết quả ca khám', chat: 'Trợ lý Y khoa AI', test: 'Xét nghiệm nhanh', risk: 'Tầm soát nguy cơ', video: 'Tư vấn từ xa', utilities: 'Tiện ích', sitemap: 'Sơ đồ & Luồng' };
+
+    const activeMap = { measure: 'measureMenu', patient: 'records', results: 'measureMenu' };
+    const activeKey = activeMap[s.screen] || s.screen;
+
+    const tab = (active) => `flex:1;height:46px;border:none;border-radius:10px;font-family:inherit;font-size:14px;font-weight:700;cursor:pointer;background:${active ? '#fff' : 'transparent'};color:${active ? '#0A6E5C' : '#7C8B88'};box-shadow:${active ? '0 2px 6px rgba(0,0,0,.06)' : 'none'};`;
+
+    const cardDefs = [
+      { title: 'Ghim HSSK', sub: 'Hồ sơ ca khám', icon: 'push_pin', tint: '#FEF1F1', fg: '#DC2626', go: 'records' },
+      { title: 'ChatAI Y khoa', sub: 'Trợ lý hỏi đáp', icon: 'smart_toy', tint: '#EAF1FD', fg: '#1565C0', go: 'chat' },
+      { title: 'Lịch khám', sub: '5 lịch hôm nay', icon: 'today', tint: '#E6F2F0', fg: '#0A6E5C', go: 'schedule' },
+      { title: 'Đo chỉ số', sub: '5 thiết bị', icon: 'monitor_heart', tint: '#E8F6F1', fg: '#0E8C7F', go: 'measureMenu' },
+      { title: 'Tầm soát', sub: 'Nguy cơ bệnh', icon: 'health_metrics', tint: '#FFF4E5', fg: '#C2410C', go: 'risk' },
+      { title: 'Xét nghiệm', sub: 'Test nhanh', icon: 'science', tint: '#EEF0FE', fg: '#4F46E5', go: 'test' },
+      { title: 'Lịch công tác', sub: 'Phân ca đội', icon: 'calendar_month', tint: '#E6F4F1', fg: '#0F766E', go: 'schedule' },
+      { title: 'Quản lý SK', sub: 'Tra cứu hồ sơ', icon: 'folder_shared', tint: '#EAF7F0', fg: '#15803D', go: 'records' },
+      { title: 'Tiện ích', sub: 'Video · Web QT', icon: 'apps', tint: '#F1F0F4', fg: '#475569', go: 'utilities' },
+    ];
+    const dashboardCards = cardDefs.map(c => ({ ...c, onClick: () => this.go(c.go) }));
+
+    const next = this.schedule[0];
+    const nextP = this.getPatient(next.pid);
+    const pin = s.pinnedPatient;
+
+    const stStyle = (n) => n
+      ? 'background:#DCFCE7;color:#15803D;padding:4px 10px;border-radius:999px;font-size:11px;font-weight:700;white-space:nowrap;'
+      : 'background:#F1F5F4;color:#5B6B68;padding:4px 10px;border-radius:999px;font-size:11px;font-weight:600;white-space:nowrap;';
+    const scheduleItems = this.schedule.map(a => {
+      const p = this.getPatient(a.pid);
+      return { time: a.time, type: a.type, loc: a.loc, name: p.name, initials: p.initials, color: p.color,
+        statusLabel: a.status === 'next' ? 'Tiếp theo' : 'Sắp tới', statusStyle: stStyle(a.status === 'next'),
+        barStyle: 'width:5px;border-radius:6px;background:' + (a.status === 'next' ? '#0A6E5C' : '#CBD9D6') + ';align-self:stretch;',
+        onClick: () => this.selectPatient(p) };
+    });
+
+    const records = this.patients.map(p => ({ name: p.name, initials: p.initials, color: p.color,
+      meta: p.age + ' tuổi · ' + p.gender + ' · ' + p.id, cond: p.conditions.join(', '),
+      pinned: !!(pin && pin.id === p.id), onClick: () => this.selectPatient(p) }));
+
+    const sp = s.selectedPatient;
+    const isPinnedCur = !!(pin && sp && pin.id === sp.id);
+
+    const measureCards = this.devicesOrder.map(k => {
+      const dev = this.devicesMap[k];
+      const done = s.completedMeasures.find(m => m.key === k);
+      return { name: dev.name, short: dev.short, icon: dev.icon, tint: dev.tint, fg: dev.fg, unit: dev.unit, range: dev.range,
+        measured: !!done, abnormal: done ? done.abnormal : false,
+        resultText: done ? (done.value + (dev.unit ? ' ' + dev.unit : '')) : 'Chưa đo',
+        statusStyle: done ? (done.abnormal ? 'color:#B91C1C;font-weight:700;' : 'color:#15803D;font-weight:700;') : 'color:#9AAAA6;font-weight:600;',
+        badge: done ? (done.abnormal ? 'Bất thường' : 'Bình thường') : '',
+        badgeStyle: done ? (done.abnormal ? 'background:#FEE2E2;color:#B91C1C;' : 'background:#DCFCE7;color:#15803D;') : '',
+        onClick: () => this.openMeasure(k) };
+    });
+
+    const dev = this.devicesMap[s.measureDevice];
+    const ms = s.measureState;
+
+    const abn = s.completedMeasures.filter(m => m.abnormal).length;
+    const resultRows = s.completedMeasures.map(m => ({ name: m.name, value: m.value + (m.unit ? ' ' + m.unit : ''), time: m.time,
+      abnormal: m.abnormal, badge: m.abnormal ? 'Bất thường' : 'Bình thường',
+      badgeStyle: m.abnormal ? 'background:#FEE2E2;color:#B91C1C;' : 'background:#DCFCE7;color:#15803D;',
+      valStyle: m.abnormal ? 'color:#B91C1C;' : 'color:#0F2622;' }));
+
+    const chatRendered = s.chatMessages.map(m => {
+      const ai = m.role === 'ai';
+      return { text: m.text, isAi: ai,
+        rowStyle: 'display:flex;gap:8px;margin-bottom:12px;flex-direction:' + (ai ? 'row' : 'row-reverse') + ';',
+        bubbleStyle: 'max-width:250px;padding:11px 14px;border-radius:16px;font-size:13.5px;line-height:1.5;' + (ai ? 'background:#fff;border:1px solid #E7EEEC;border-top-left-radius:5px;color:#0F2622;' : 'background:#0A6E5C;color:#fff;border-top-right-radius:5px;') };
+    });
+
+    const toneBg = { ok: '#DCFCE7', warn: '#FEF3C7', bad: '#FEE2E2', none: '#F1F5F4' };
+    const toneFg = { ok: '#15803D', warn: '#B45309', bad: '#B91C1C', none: '#9AAAA6' };
+    const testKitCards = this.testKits.map(k => {
+      const r = s.testResults[k.key];
+      const tone = r === 'Dương tính' ? 'bad' : (r === 'Âm tính' ? 'ok' : (r ? 'warn' : 'none'));
+      return { name: k.name, sub: k.sub, result: r || 'Chưa ghi', hasResult: !!r,
+        chipStyle: 'background:' + toneBg[tone] + ';color:' + toneFg[tone] + ';padding:4px 10px;border-radius:999px;font-size:11px;font-weight:700;',
+        onClick: () => this.openKit(k) };
+    });
+    const kitResultOptions = ['Âm tính', 'Dương tính', 'Không xác định'].map(opt => ({ label: opt,
+      onClick: () => s.selectedKit && this.setTestResult(s.selectedKit.key, opt),
+      style: 'width:100%;height:56px;border-radius:13px;border:1.5px solid #DBE5E2;background:#fff;font-family:inherit;font-size:15px;font-weight:700;cursor:pointer;color:' + (opt === 'Dương tính' ? '#B91C1C' : (opt === 'Âm tính' ? '#15803D' : '#B45309')) + ';' }));
+
+    const riskCards = this.riskItems.map(r => ({ name: r.name, std: r.std, level: r.level, score: r.score,
+      chipStyle: 'background:' + toneBg[r.tone] + ';color:' + toneFg[r.tone] + ';padding:5px 12px;border-radius:999px;font-size:12px;font-weight:700;white-space:nowrap;',
+      dotStyle: 'width:44px;height:44px;border-radius:12px;background:' + toneBg[r.tone] + ';color:' + toneFg[r.tone] + ';display:flex;align-items:center;justify-content:center;flex-shrink:0;',
+      onClick: () => this.openRisk(r) }));
+    const sr = s.selectedRisk;
+
+    const utilDefs = [
+      { title: 'Video call', sub: 'Tư vấn từ xa', icon: 'videocam', tint: '#EAF1FD', fg: '#1565C0', go: 'video' },
+      { title: 'Web quản trị', sub: 'Cổng quản lý', icon: 'admin_panel_settings', tint: '#EEF0FE', fg: '#4F46E5', go: null },
+      { title: 'Đồng bộ 365', sub: 'Đẩy hồ sơ', icon: 'sync', tint: '#E6F2F0', fg: '#0A6E5C', go: null },
+      { title: 'Cài đặt TB', sub: 'Ghép & hiệu chuẩn', icon: 'settings_input_component', tint: '#FFF4E5', fg: '#C2410C', go: null },
+      { title: 'Hướng dẫn', sub: 'Video & tài liệu', icon: 'menu_book', tint: '#F1F0F4', fg: '#475569', go: null },
+      { title: 'Báo sự cố', sub: 'Hỗ trợ kỹ thuật', icon: 'support_agent', tint: '#FEF1F1', fg: '#DC2626', go: null },
+    ];
+    const utilityCards = utilDefs.map(u => ({ ...u, onClick: () => u.go && this.go(u.go) }));
+
+    const accent = '#0A6E5C', muted = '#9AAAA6';
+
+    return {
+      showLogin: !s.loggedIn,
+      appChrome: s.loggedIn && s.screen !== 'video',
+      // login
+      loginField1Icon: s.loginMode === 'account' ? 'person' : 'call',
+      tabAccountStyle: tab(s.loginMode === 'account'),
+      tabPhoneStyle: tab(s.loginMode === 'phone'),
+      setLoginAccount: () => this.setState({ loginMode: 'account' }),
+      setLoginPhone: () => this.setState({ loginMode: 'phone' }),
+      doLogin: () => this.doLogin(),
+      // header
+      screenTitle: titles[s.screen] || '',
+      clock: s.clock,
+      showBack: ['patient', 'measure', 'results', 'test', 'risk', 'utilities', 'sitemap'].includes(s.screen),
+      goBack: () => { const m = { patient: 'records', measure: 'measureMenu', results: 'measureMenu', test: 'home', risk: 'home', utilities: 'home', sitemap: 'home' }; this.go(m[s.screen] || 'home'); },
+      hasPinned: !!pin, pinnedName: pin ? pin.name : '',
+      goPinned: () => pin && this.selectPatient(pin),
+      // bottom nav
+      tabGoHome: () => this.go('home'), tabGoSchedule: () => this.go('schedule'), tabGoMeasure: () => this.go('measureMenu'), tabGoChat: () => this.go('chat'), tabGoRecords: () => this.go('records'),
+      cHome: activeKey === 'home' ? accent : muted,
+      cSched: activeKey === 'schedule' ? accent : muted,
+      cMeasure: activeKey === 'measureMenu' ? accent : muted,
+      cChat: activeKey === 'chat' ? accent : muted,
+      cRec: activeKey === 'records' ? accent : muted,
+      // home
+      showHome: s.screen === 'home',
+      nextName: nextP.name,
+      nextMeta: nextP.age + ' tuổi · ' + nextP.gender + ' · ' + nextP.conditions[0],
+      startVisit: () => this.selectPatient(nextP),
+      dashboardCards,
+      // schedule
+      showSchedule: s.screen === 'schedule', scheduleItems,
+      // records
+      showRecords: s.screen === 'records', records, createOpen: s.createOpen,
+      openCreate: () => this.setState({ createOpen: true }),
+      closeCreate: () => this.setState({ createOpen: false }),
+      // patient
+      showPatient: s.screen === 'patient',
+      pName: sp ? sp.name : '', pInitials: sp ? sp.initials : '', pColor: sp ? sp.color : '#0A6E5C',
+      pMeta: sp ? (sp.age + ' tuổi · ' + sp.gender + ' · ' + sp.id) : '',
+      pPhone: sp ? sp.phone : '', pAddress: sp ? sp.address : '', pCccd: sp ? sp.cccd : '',
+      pBhyt: sp ? sp.bhyt : '', pDob: sp ? sp.dob : '', pBlood: sp ? sp.blood : '', pLast: sp ? sp.last : '',
+      pConditions: sp ? sp.conditions : [], isPinnedCur,
+      pinLabel: isPinnedCur ? 'Đã ghim HSSK' : 'Ghim HSSK vào ca khám',
+      pinBtnStyle: isPinnedCur
+        ? 'display:flex;align-items:center;gap:10px;border-radius:13px;border:1.5px solid #16A34A;background:#DCFCE7;color:#15803D;font-family:inherit;font-size:15px;font-weight:700;cursor:pointer;'
+        : 'display:flex;align-items:center;gap:10px;border-radius:13px;border:1.5px solid #FBD5D5;background:#FEF1F1;color:#DC2626;font-family:inherit;font-size:15px;font-weight:700;cursor:pointer;',
+      pinIcon: isPinnedCur ? 'check_circle' : 'push_pin',
+      pinCurrent: () => sp && this.pinPatient(sp),
+      goMeasureForPatient: () => this.go('measureMenu'),
+      // measure menu
+      showMeasureMenu: s.screen === 'measureMenu', measureCards,
+      completedCount: s.completedMeasures.length, hasMeasures: s.completedMeasures.length > 0,
+      goResults: () => this.go('results'),
+      measurePatient: pin ? pin.name : (sp ? sp.name : 'Chưa chọn'),
+      // measure screen
+      showMeasure: s.screen === 'measure',
+      devName: dev.name, devIcon: dev.icon, devGuide: dev.guide, devDevice: dev.device, devTint: dev.tint, devFg: dev.fg,
+      msDisconnected: ms === 'disconnected', msConnecting: ms === 'connecting', msReady: ms === 'ready',
+      msMeasuring: ms === 'measuring', msSuccess: ms === 'success', msAbnormal: ms === 'abnormal', msError: ms === 'error',
+      msResult: ms === 'success' || ms === 'abnormal', msLoop: ms === 'ready' || ms === 'measuring',
+      progressPct: s.measureProgress + '%',
+      progressBarStyle: { height: '100%', background: 'linear-gradient(90deg,#0A6E5C,#12A594)', borderRadius: '999px', transition: 'width .12s linear', width: s.measureProgress + '%' },
+      resColor: dev.abnormal ? '#B91C1C' : '#0A6E5C',
+      speakIcon: s.speaking ? 'volume_up' : 'graphic_eq',
+      resValue: dev.value, resUnit: dev.unit, resRange: dev.range,
+      connectDevice: () => this.connectDevice(), startMeasure: () => this.startMeasure(),
+      simulateError: () => this.simulateError(), retryMeasure: () => this.retryMeasure(), saveMeasure: () => this.saveMeasure(),
+      speaking: s.speaking, toggleSpeak: () => this.toggleSpeak(),
+      speakBtnStyle: 'display:flex;align-items:center;gap:8px;height:46px;border-radius:12px;border:1.5px solid ' + (s.speaking ? '#0A6E5C' : '#DBE5E2') + ';background:' + (s.speaking ? '#E6F2F0' : '#fff') + ';color:' + (s.speaking ? '#0A6E5C' : '#475569') + ';font-family:inherit;font-size:14px;font-weight:700;cursor:pointer;',
+      // results
+      showResults: s.screen === 'results', resultRows, abnCount: abn, normCount: s.completedMeasures.length - abn,
+      syncIdle: s.syncState === 'idle', syncing: s.syncState === 'syncing', syncDone: s.syncState === 'done',
+      doSync: () => this.doSync(),
+      resultPatient: pin ? pin.name : (sp ? sp.name : '—'),
+      // chat
+      showChat: s.screen === 'chat', chatRendered, chatInput: s.chatInput,
+      onChatInput: (e) => this.onChatInput(e), onChatKey: (e) => this.onChatKey(e), sendChat: () => this.sendChat(),
+      // test
+      showTest: s.screen === 'test', testKitCards, hasSelectedKit: !!s.selectedKit,
+      selectedKitName: s.selectedKit ? s.selectedKit.name : '', kitResultOptions,
+      closeKit: () => this.setState({ selectedKit: null }),
+      // risk
+      showRisk: s.screen === 'risk', riskCards, hasRisk: !!sr,
+      srName: sr ? sr.name : '', srStd: sr ? sr.std : '', srLevel: sr ? sr.level : '', srScore: sr ? sr.score : '', srNote: sr ? sr.note : '',
+      closeRisk: () => this.setState({ selectedRisk: null }),
+      // video
+      showVideo: s.screen === 'video',
+      goHomeFromVideo: () => this.go('home'),
+      // utilities
+      showUtilities: s.screen === 'utilities', utilityCards,
+      // sitemap
+      showSitemap: s.screen === 'sitemap',
+    };
+  }
+}
+</script>
+</body>
+</html>
